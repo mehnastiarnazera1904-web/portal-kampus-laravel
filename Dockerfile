@@ -14,4 +14,4 @@ RUN mkdir -p database storage/framework/sessions storage/framework/views storage
 
 EXPOSE 3000
 
-CMD php artisan config:clear || true; php artisan migrate --force || true; php artisan storage:link || true; exec php -S 0.0.0.0:${PORT:-3000} -t public
+CMD php artisan config:clear || true; php artisan migrate --force || true; php artisan db:seed --force || true; php artisan storage:link || true; exec php -S 0.0.0.0:${PORT:-3000} -t public
