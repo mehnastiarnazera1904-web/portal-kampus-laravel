@@ -22,12 +22,12 @@
 
     @include('pengumuman.partials.sidebar-mahasiswa')
 
-    <div class="lg:pl-64 flex-1 flex flex-col min-w-0">
+    <div class="pl-44 sm:pl-56 lg:pl-64 flex-1 flex flex-col min-w-0">
         <!-- Topbar Tetap Saat Scroll -->
-        <header class="bg-white/95 backdrop-blur border-b border-slate-200/90 sticky top-0 z-20 h-16 flex items-center justify-between px-4 sm:px-6 lg:px-8 gap-4 shadow-2xs">
-            <h2 class="text-base sm:text-lg font-bold text-[#16272b] truncate">Tersimpan</h2>
+        <header class="bg-white/95 backdrop-blur border-b border-slate-200/90 sticky top-0 z-20 h-16 flex items-center justify-between px-3 sm:px-6 lg:px-8 gap-2 sm:gap-4 shadow-2xs">
+            <h2 class="text-sm sm:text-lg font-bold text-[#16272b] truncate">Tersimpan</h2>
 
-            <div class="flex items-center gap-3 shrink-0">
+            <div class="flex items-center gap-2 sm:gap-3 shrink-0">
                 <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-200 text-xs">
                     <span class="w-2 h-2 rounded-full bg-[#0e7c6d]"></span>
                     <span class="font-semibold text-[#0e7c6d]">Mahasiswa</span>
@@ -37,52 +37,52 @@
 
                 <button type="button"
                         onclick="bukaModalKeluar()"
-                        class="px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 active:translate-y-0.5 text-white text-xs font-semibold transition cursor-pointer">
+                        class="px-3 sm:px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 active:translate-y-0.5 text-white text-xs font-semibold transition cursor-pointer">
                     Keluar
                 </button>
             </div>
         </header>
 
-        <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 flex-1">
+        <main class="max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-4 sm:space-y-6 flex-1">
             @if(session('success'))
-                <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-semibold">
+                <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs sm:text-sm font-semibold">
                     {{ session('success') }}
                 </div>
             @endif
 
-            <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#086b5e] via-[#142530] to-[#0f242e] text-white p-6 sm:p-7 shadow-[0_18px_38px_-14px_rgba(15,36,46,0.45)] ring-1 ring-inset ring-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#086b5e] via-[#142530] to-[#0f242e] text-white p-4 sm:p-7 shadow-[0_18px_38px_-14px_rgba(15,36,46,0.45)] ring-1 ring-inset ring-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
                 <div aria-hidden="true" class="pointer-events-none absolute inset-y-0 right-0 w-full lg:w-3/4 pattern-starburst-hero opacity-55 [mask-image:linear-gradient(to_left,black_55%,transparent_100%)]"></div>
                 <div aria-hidden="true" class="pointer-events-none absolute -right-14 -top-14 w-56 h-56 rounded-full bg-teal-300/12 blur-2xl"></div>
 
-                <div class="relative z-10 space-y-1.5">
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-teal-200 text-xs font-semibold">
+                <div class="relative z-10 space-y-1 sm:space-y-1.5 min-w-0">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full bg-white/10 border border-white/15 text-teal-200 text-[11px] sm:text-xs font-semibold">
                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-300"></span>
                         Daftar Baca Nanti
                     </span>
-                    <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Tersimpan</h1>
-                    <p class="text-sm text-slate-200">Pengumuman, beasiswa, dan kegiatan kampus yang sudah kamu simpan.</p>
+                    <h1 class="text-xl sm:text-3xl font-bold tracking-tight">Tersimpan</h1>
+                    <p class="text-xs sm:text-sm text-slate-200">Pengumuman, beasiswa, dan kegiatan kampus yang sudah kamu simpan.</p>
                 </div>
-                <a href="{{ route('pengumuman.index') }}" class="relative z-10 px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/15 text-white text-xs font-semibold shrink-0 text-center transition">
+                <a href="{{ route('pengumuman.index') }}" class="relative z-10 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/15 text-white text-xs font-semibold shrink-0 text-center transition">
                     ← Kembali ke Dashboard
                 </a>
             </section>
 
             @if($pengumumans->isEmpty())
-                <div class="bg-white rounded-3xl border border-slate-200 p-12 text-center space-y-2 shadow-sm">
-                    <p class="text-base font-bold text-[#16272b]">Belum ada pengumuman yang disimpan</p>
+                <div class="bg-white rounded-3xl border border-slate-200 p-8 sm:p-12 text-center space-y-2 shadow-sm">
+                    <p class="text-sm sm:text-base font-bold text-[#16272b]">Belum ada pengumuman yang disimpan</p>
                     <p class="text-xs text-slate-500">Klik tombol <strong>Simpan</strong> pada kartu pengumuman di Dashboard untuk menyimpannya di sini.</p>
                     <a href="{{ route('pengumuman.index') }}" class="inline-block mt-2 px-4 py-2 rounded-xl bg-[#0e7c6d] hover:bg-[#0b6357] text-white text-xs font-semibold transition">
                         Jelajahi Dashboard
                     </a>
                 </div>
             @else
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
                     @foreach($pengumumans as $item)
                         @php
                             $biayaAcara = (int) ($item->biaya ?? 0);
                         @endphp
                         <article class="bg-white rounded-3xl border border-slate-200/90 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col justify-between">
-                            <div class="p-5 space-y-3">
+                            <div class="p-4 sm:p-5 space-y-3">
                                 <div class="flex items-center justify-between gap-2 text-xs text-slate-500">
                                     <span class="px-2.5 py-1 rounded-full bg-teal-50 text-[#0e7c6d] font-semibold">
                                         {{ $item->kategori->nama_kategori ?? 'Umum' }}
@@ -96,7 +96,7 @@
                                     </p>
                                 @endif
 
-                                <h2 class="font-bold text-base text-[#16272b] leading-snug">
+                                <h2 class="font-bold text-sm sm:text-base text-[#16272b] leading-snug">
                                     <a href="{{ route('pengumuman.show', $item->id) }}" class="hover:text-[#0e7c6d] transition">
                                         {{ $item->judul }}
                                     </a>
@@ -107,7 +107,7 @@
                                 </p>
                             </div>
 
-                            <div class="px-5 py-3.5 border-t border-slate-100 flex items-center justify-between gap-2">
+                            <div class="px-4 sm:px-5 py-3.5 border-t border-slate-100 flex items-center justify-between gap-2">
                                 <form action="{{ route('pengumuman.bookmark', $item->id) }}" method="POST">
                                     @csrf
                                     <button type="submit" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition cursor-pointer">
