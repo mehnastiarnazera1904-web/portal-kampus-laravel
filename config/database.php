@@ -65,6 +65,7 @@ return [
                         ? env('MYSQL_ATTR_SSL_CA')
                         : base_path(env('MYSQL_ATTR_SSL_CA')))
                     : base_path('storage/app/isrgrootx1.pem'),
+                PDO::ATTR_PERSISTENT => true,
             ]) : [],
         ],
 
