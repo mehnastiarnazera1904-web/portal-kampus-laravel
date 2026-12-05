@@ -22,7 +22,7 @@
 
     @include('pengumuman.partials.sidebar-mahasiswa')
 
-    <div class="pl-44 sm:pl-56 lg:pl-64 flex-1 flex flex-col min-w-0">
+    <div class="pl-14 sm:pl-56 lg:pl-64 flex-1 flex flex-col min-w-0">
         <!-- Topbar Tetap Saat Scroll -->
         <header class="bg-white/95 backdrop-blur border-b border-slate-200/90 sticky top-0 z-20 h-16 flex items-center justify-between px-3 sm:px-6 lg:px-8 gap-2 sm:gap-4 shadow-2xs">
             <h2 class="text-sm sm:text-lg font-bold text-[#16272b] truncate">Kalender Akademik</h2>
