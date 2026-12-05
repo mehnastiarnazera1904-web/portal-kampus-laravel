@@ -18,16 +18,16 @@
         }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col selection:bg-[#0e7c6d]/20 selection:text-[#0b6357]">
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col overflow-x-hidden selection:bg-[#0e7c6d]/20 selection:text-[#0b6357]">
 
     @include('pengumuman.partials.sidebar-admin')
 
-    <div class="lg:pl-64 flex-1 flex flex-col min-w-0">
+    <div class="pl-14 sm:pl-56 lg:pl-64 flex-1 flex flex-col min-w-0">
         <!-- Topbar Tetap Saat Scroll -->
-        <header class="bg-white/95 backdrop-blur border-b border-slate-200/90 sticky top-0 z-20 h-16 flex items-center justify-between px-4 sm:px-6 lg:px-8 gap-4 shadow-2xs">
-            <h2 class="text-base sm:text-lg font-bold text-[#16272b] truncate">Verifikasi Pembayaran</h2>
+        <header class="bg-white/95 backdrop-blur border-b border-slate-200/90 sticky top-0 z-20 h-16 flex items-center justify-between px-3 sm:px-6 lg:px-8 gap-2 sm:gap-4 shadow-2xs">
+            <h2 class="text-sm sm:text-lg font-bold text-[#16272b] truncate min-w-0">Verifikasi Pembayaran</h2>
 
-            <div class="flex items-center gap-3 shrink-0">
+            <div class="flex items-center gap-2 sm:gap-3 shrink-0">
                 <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-200 text-xs">
                     <span class="w-2 h-2 rounded-full bg-[#0e7c6d]"></span>
                     <span class="font-semibold text-[#0e7c6d]">Admin</span>
@@ -37,55 +37,55 @@
 
                 <button type="button"
                         onclick="bukaModalKeluar()"
-                        class="px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 active:translate-y-0.5 text-white text-xs font-semibold transition cursor-pointer">
+                        class="px-3 sm:px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 active:translate-y-0.5 text-white text-xs font-semibold transition cursor-pointer">
                     Keluar
                 </button>
             </div>
         </header>
 
-        <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 flex-1">
+        <main class="max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-4 sm:space-y-6 flex-1 min-w-0">
             @if(session('success'))
-                <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-semibold">
+                <div class="p-3.5 sm:p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs sm:text-sm font-semibold">
                     {{ session('success') }}
                 </div>
             @endif
             @if(session('error'))
-                <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-sm font-semibold">
+                <div class="p-3.5 sm:p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs sm:text-sm font-semibold">
                     {{ session('error') }}
                 </div>
             @endif
 
             <!-- Hero Banner dengan Corak Seimbang -->
-            <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#086b5e] via-[#142530] to-[#0f242e] text-white p-6 sm:p-7 shadow-[0_18px_38px_-14px_rgba(15,36,46,0.45)] ring-1 ring-inset ring-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#086b5e] via-[#142530] to-[#0f242e] text-white p-4 sm:p-7 shadow-[0_18px_38px_-14px_rgba(15,36,46,0.45)] ring-1 ring-inset ring-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 min-w-0">
                 <div aria-hidden="true" class="pointer-events-none absolute inset-y-0 right-0 w-full lg:w-3/4 pattern-starburst-hero opacity-55 [mask-image:linear-gradient(to_left,black_55%,transparent_100%)]"></div>
                 <div aria-hidden="true" class="pointer-events-none absolute -right-14 -top-14 w-56 h-56 rounded-full bg-teal-300/12 blur-2xl"></div>
 
-                <div class="relative z-10 space-y-1.5">
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-teal-200 text-xs font-semibold">
-                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-300"></span>
-                        Antrean &amp; Validasi Peserta
+                <div class="relative z-10 space-y-1.5 min-w-0">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full bg-white/10 border border-white/15 text-teal-200 text-[11px] sm:text-xs font-semibold">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-300 shrink-0"></span>
+                        <span class="truncate">Antrean &amp; Validasi Peserta</span>
                     </span>
-                    <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Verifikasi Pembayaran Peserta</h1>
-                    <p class="text-sm text-slate-200">Periksa bukti pembayaran mahasiswa, setujui status Lunas, atau tolak dengan catatan di satu tempat.</p>
+                    <h1 class="text-lg sm:text-3xl font-bold tracking-tight break-words">Verifikasi Pembayaran Peserta</h1>
+                    <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">Periksa bukti pembayaran mahasiswa, setujui status Lunas, atau tolak dengan catatan di satu tempat.</p>
                 </div>
-                <a href="{{ route('pengumuman.index') }}" class="relative z-10 px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/15 text-white text-xs font-semibold shrink-0 text-center transition">
+                <a href="{{ route('pengumuman.index') }}" class="relative z-10 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/15 text-white text-xs font-semibold shrink-0 text-center transition">
                     ← Kembali ke Dashboard
                 </a>
             </section>
 
             <!-- Filter Pendaftaran -->
-            <section class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm">
-                <form action="{{ route('pengumuman.verifikasi-pembayaran') }}" method="GET" class="grid grid-cols-1 md:grid-cols-12 gap-3">
+            <section class="bg-white rounded-3xl border border-slate-200 p-4 sm:p-5 shadow-sm min-w-0">
+                <form action="{{ route('pengumuman.verifikasi-pembayaran') }}" method="GET" class="grid grid-cols-1 md:grid-cols-12 gap-2.5 sm:gap-3">
                     @if(request()->has('all'))
                         <input type="hidden" name="all" value="1">
                     @endif
-                    <div class="md:col-span-4">
+                    <div class="md:col-span-4 min-w-0">
                         <input type="text" name="search" value="{{ request('search') }}"
                             placeholder="Cari nama peserta, NIM, atau prodi/kelas..."
-                            class="w-full rounded-xl border border-slate-300 px-4 py-2 text-sm focus:border-[#0e7c6d] outline-none">
+                            class="w-full min-w-0 rounded-xl border border-slate-300 px-3 sm:px-4 py-2 text-xs sm:text-sm focus:border-[#0e7c6d] outline-none">
                     </div>
-                    <div class="md:col-span-4">
-                        <select name="pengumuman_id" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-[#0e7c6d] outline-none">
+                    <div class="md:col-span-4 min-w-0">
+                        <select name="pengumuman_id" class="w-full min-w-0 rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm focus:border-[#0e7c6d] outline-none">
                             <option value="">Semua Kegiatan / Pengumuman</option>
                             @foreach($pengumumans as $pg)
                                 <option value="{{ $pg->id }}" {{ (string) request('pengumuman_id') === (string) $pg->id ? 'selected' : '' }}>
@@ -94,8 +94,8 @@
                             @endforeach
                         </select>
                     </div>
-                    <div class="md:col-span-2">
-                        <select name="status_pembayaran" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-[#0e7c6d] outline-none">
+                    <div class="md:col-span-2 min-w-0">
+                        <select name="status_pembayaran" class="w-full min-w-0 rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm focus:border-[#0e7c6d] outline-none">
                             <option value="">Default (Menunggu Cek)</option>
                             @foreach(['Menunggu Verifikasi', 'Lunas', 'Ditolak', 'Gratis'] as $st)
                                 <option value="{{ $st }}" {{ request('status_pembayaran') === $st ? 'selected' : '' }}>
@@ -104,7 +104,7 @@
                             @endforeach
                         </select>
                     </div>
-                    <div class="md:col-span-2 flex gap-2">
+                    <div class="md:col-span-2 flex gap-2 min-w-0">
                         <button type="submit" class="flex-1 bg-[#0e7c6d] hover:bg-[#0b6357] text-white font-semibold text-xs rounded-xl px-3 py-2 transition cursor-pointer">
                             Filter
                         </button>
@@ -116,18 +116,18 @@
             </section>
 
             <!-- Tabel Pendaftaran -->
-            <section class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-4">
+            <section class="bg-white rounded-3xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-4 min-w-0">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                    <h2 class="text-lg font-bold text-[#16272b]">Daftar Pendaftaran ({{ $pendaftarans->count() }})</h2>
+                    <h2 class="text-sm sm:text-lg font-bold text-[#16272b]">Daftar Pendaftaran ({{ $pendaftarans->count() }})</h2>
                     <a href="{{ route('pengumuman.verifikasi-pembayaran', ['all' => 1]) }}" class="text-xs font-bold text-[#0e7c6d] hover:underline">
                         Tampilkan Semua Status →
                     </a>
                 </div>
 
                 @if($pendaftarans->isEmpty())
-                    <div class="py-10 text-center space-y-1">
-                        <p class="text-sm font-bold text-slate-700">Tidak ada pendaftaran pada filter ini</p>
-                        <p class="text-xs text-slate-500">Klik "Tampilkan Semua Status" untuk melihat seluruh pendaftaran mahasiswa.</p>
+                    <div class="py-8 sm:py-10 text-center space-y-1">
+                        <p class="text-xs sm:text-sm font-bold text-slate-700">Tidak ada pendaftaran pada filter ini</p>
+                        <p class="text-[11px] sm:text-xs text-slate-500">Klik "Tampilkan Semua Status" untuk melihat seluruh pendaftaran mahasiswa.</p>
                     </div>
                 @else
                     <div class="overflow-x-auto">

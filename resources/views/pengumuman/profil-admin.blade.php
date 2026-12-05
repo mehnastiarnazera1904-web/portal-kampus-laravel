@@ -18,16 +18,16 @@
         }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col selection:bg-[#0e7c6d]/20 selection:text-[#0b6357]">
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col overflow-x-hidden selection:bg-[#0e7c6d]/20 selection:text-[#0b6357]">
 
     @include('pengumuman.partials.sidebar-admin')
 
-    <div class="lg:pl-64 flex-1 flex flex-col min-w-0">
+    <div class="pl-14 sm:pl-56 lg:pl-64 flex-1 flex flex-col min-w-0">
         <!-- Topbar Tetap Saat Scroll -->
-        <header class="bg-white/95 backdrop-blur border-b border-slate-200/90 sticky top-0 z-20 h-16 flex items-center justify-between px-4 sm:px-6 lg:px-8 gap-4 shadow-2xs">
-            <h2 class="text-base sm:text-lg font-bold text-[#16272b] truncate">Profil Admin</h2>
+        <header class="bg-white/95 backdrop-blur border-b border-slate-200/90 sticky top-0 z-20 h-16 flex items-center justify-between px-3 sm:px-6 lg:px-8 gap-2 sm:gap-4 shadow-2xs">
+            <h2 class="text-sm sm:text-lg font-bold text-[#16272b] truncate min-w-0">Profil Admin</h2>
 
-            <div class="flex items-center gap-3 shrink-0">
+            <div class="flex items-center gap-2 sm:gap-3 shrink-0">
                 <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-200 text-xs">
                     <span class="w-2 h-2 rounded-full bg-[#0e7c6d]"></span>
                     <span class="font-semibold text-[#0e7c6d]">Admin</span>
@@ -37,82 +37,82 @@
 
                 <button type="button"
                         onclick="bukaModalKeluar()"
-                        class="px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 active:translate-y-0.5 text-white text-xs font-semibold transition cursor-pointer">
+                        class="px-3 sm:px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 active:translate-y-0.5 text-white text-xs font-semibold transition cursor-pointer">
                     Keluar
                 </button>
             </div>
         </header>
 
-        <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 flex-1">
+        <main class="max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-4 sm:space-y-6 flex-1 min-w-0">
             <!-- Hero Banner dengan Corak Seimbang -->
-            <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#086b5e] via-[#142530] to-[#0f242e] text-white p-6 sm:p-7 shadow-[0_18px_38px_-14px_rgba(15,36,46,0.45)] ring-1 ring-inset ring-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#086b5e] via-[#142530] to-[#0f242e] text-white p-4 sm:p-7 shadow-[0_18px_38px_-14px_rgba(15,36,46,0.45)] ring-1 ring-inset ring-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 min-w-0">
                 <div aria-hidden="true" class="pointer-events-none absolute inset-y-0 right-0 w-full lg:w-3/4 pattern-starburst-hero opacity-55 [mask-image:linear-gradient(to_left,black_55%,transparent_100%)]"></div>
                 <div aria-hidden="true" class="pointer-events-none absolute -right-14 -top-14 w-56 h-56 rounded-full bg-teal-300/12 blur-2xl"></div>
 
-                <div class="relative z-10 space-y-1.5">
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-teal-200 text-xs font-semibold">
-                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-300"></span>
-                        Akun Pengelola Portal
+                <div class="relative z-10 space-y-1.5 min-w-0">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full bg-white/10 border border-white/15 text-teal-200 text-[11px] sm:text-xs font-semibold">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-300 shrink-0"></span>
+                        <span class="truncate">Akun Pengelola Portal</span>
                     </span>
-                    <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Profil Administrator</h1>
-                    <p class="text-sm text-slate-200">Informasi akun pengelola, ringkasan publikasi, dan status pendaftaran peserta.</p>
+                    <h1 class="text-lg sm:text-3xl font-bold tracking-tight break-words">Profil Administrator</h1>
+                    <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">Informasi akun pengelola, ringkasan publikasi, dan status pendaftaran peserta.</p>
                 </div>
                 <div class="relative z-10 flex flex-wrap gap-2 shrink-0">
-                    <a href="{{ route('pengumuman.tambah-berita') }}" class="px-4 py-2.5 rounded-xl bg-[#0e7c6d] hover:bg-[#0b6357] text-white text-xs font-semibold text-center transition">
+                    <a href="{{ route('pengumuman.tambah-berita') }}" class="px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-[#0e7c6d] hover:bg-[#0b6357] text-white text-xs font-semibold text-center transition">
                         + Tambah Berita
                     </a>
-                    <a href="{{ route('pengumuman.index') }}" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/15 text-white text-xs font-semibold text-center transition">
+                    <a href="{{ route('pengumuman.index') }}" class="px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/15 text-white text-xs font-semibold text-center transition">
                         ← Kembali ke Dashboard
                     </a>
                 </div>
             </section>
 
             <!-- Kartu Statistik Admin -->
-            <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm">
+            <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 min-w-0">
+                <div class="bg-white rounded-3xl border border-slate-200 p-4 sm:p-5 shadow-sm min-w-0">
                     <p class="text-xs font-semibold text-slate-500">Total Pengumuman</p>
-                    <p class="text-2xl font-bold text-[#16272b] mt-1">{{ $statistik['total_pengumuman'] ?? 0 }}</p>
+                    <p class="text-xl sm:text-2xl font-bold text-[#16272b] mt-1">{{ $statistik['total_pengumuman'] ?? 0 }}</p>
                     <p class="text-[11px] text-slate-500 mt-1">Terbit: {{ $jumlahTerbit }} • Draft: {{ $jumlahDraft }}</p>
                 </div>
-                <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm">
+                <div class="bg-white rounded-3xl border border-slate-200 p-4 sm:p-5 shadow-sm min-w-0">
                     <p class="text-xs font-semibold text-slate-500">Total Pendaftar</p>
-                    <p class="text-2xl font-bold text-[#0e7c6d] mt-1">{{ $statistik['total_pendaftar'] ?? 0 }}</p>
+                    <p class="text-xl sm:text-2xl font-bold text-[#0e7c6d] mt-1">{{ $statistik['total_pendaftar'] ?? 0 }}</p>
                     <p class="text-[11px] text-slate-500 mt-1">Seluruh kegiatan kampus</p>
                 </div>
-                <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm">
+                <div class="bg-white rounded-3xl border border-slate-200 p-4 sm:p-5 shadow-sm min-w-0">
                     <p class="text-xs font-semibold text-slate-500">Menunggu Verifikasi</p>
-                    <p class="text-2xl font-bold text-amber-600 mt-1">{{ $statistik['menunggu_verifikasi'] ?? 0 }}</p>
+                    <p class="text-xl sm:text-2xl font-bold text-amber-600 mt-1">{{ $statistik['menunggu_verifikasi'] ?? 0 }}</p>
                     <p class="text-[11px] text-slate-500 mt-1">Bukti bayar perlu dicek</p>
                 </div>
-                <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm">
+                <div class="bg-white rounded-3xl border border-slate-200 p-4 sm:p-5 shadow-sm min-w-0">
                     <p class="text-xs font-semibold text-slate-500">Pembayaran Lunas &amp; Kategori</p>
-                    <p class="text-2xl font-bold text-emerald-700 mt-1">{{ $statistik['lunas'] ?? 0 }}</p>
+                    <p class="text-xl sm:text-2xl font-bold text-emerald-700 mt-1">{{ $statistik['lunas'] ?? 0 }}</p>
                     <p class="text-[11px] text-slate-500 mt-1">{{ $jumlahKategori }} kategori aktif</p>
                 </div>
             </section>
 
             <!-- Informasi Akun Admin -->
-            <section class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-4">
+            <section class="bg-white rounded-3xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-4 min-w-0">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                    <h2 class="text-lg font-bold text-[#16272b]">Informasi Akun</h2>
+                    <h2 class="text-sm sm:text-lg font-bold text-[#16272b]">Informasi Akun</h2>
                     <a href="{{ route('pengumuman.index') }}" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#16272b] text-xs font-semibold transition">
                         Kelola Portal
                     </a>
                 </div>
-                <dl class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                <dl class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 text-xs">
+                    <div class="p-3.5 sm:p-4 rounded-2xl bg-slate-50 border border-slate-200/80 min-w-0">
                         <dt class="text-slate-500 font-semibold">Nama Pengelola</dt>
-                        <dd class="text-sm font-bold text-[#16272b] mt-1">{{ $user->name }}</dd>
+                        <dd class="text-sm font-bold text-[#16272b] mt-1 break-words">{{ $user->name }}</dd>
                     </div>
-                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                    <div class="p-3.5 sm:p-4 rounded-2xl bg-slate-50 border border-slate-200/80 min-w-0">
                         <dt class="text-slate-500 font-semibold">Email Akun</dt>
-                        <dd class="text-sm font-bold text-[#16272b] mt-1">{{ $user->email }}</dd>
+                        <dd class="text-sm font-bold text-[#16272b] mt-1 break-all">{{ $user->email }}</dd>
                     </div>
-                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                    <div class="p-3.5 sm:p-4 rounded-2xl bg-slate-50 border border-slate-200/80 min-w-0">
                         <dt class="text-slate-500 font-semibold">Peran Pengguna</dt>
                         <dd class="text-sm font-bold text-[#0e7c6d] mt-1">Administrator</dd>
                     </div>
-                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                    <div class="p-3.5 sm:p-4 rounded-2xl bg-slate-50 border border-slate-200/80 min-w-0">
                         <dt class="text-slate-500 font-semibold">Akses Cepat Publikasi</dt>
                         <dd class="mt-1">
                             <a href="{{ route('pengumuman.tambah-berita') }}" class="text-xs font-bold text-[#0e7c6d] hover:underline">
@@ -124,10 +124,10 @@
             </section>
 
             <!-- Pengumuman Terbaru -->
-            <section class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-4">
-                <div class="flex items-center justify-between">
-                    <h2 class="text-lg font-bold text-[#16272b]">Pengumuman Terbaru</h2>
-                    <a href="{{ route('pengumuman.index') }}" class="text-xs font-bold text-[#0e7c6d] hover:underline">
+            <section class="bg-white rounded-3xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-4 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                    <h2 class="text-sm sm:text-lg font-bold text-[#16272b]">Pengumuman Terbaru</h2>
+                    <a href="{{ route('pengumuman.index') }}" class="text-xs font-bold text-[#0e7c6d] hover:underline shrink-0">
                         Lihat Semua →
                     </a>
                 </div>
@@ -137,10 +137,10 @@
                 @else
                     <div class="divide-y divide-slate-100 text-xs">
                         @foreach($pengumumanTerbaru as $item)
-                            <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                                <div>
-                                    <p class="font-bold text-sm text-[#16272b]">{{ $item->judul }}</p>
-                                    <p class="text-slate-500 mt-0.5">
+                            <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 min-w-0">
+                                <div class="min-w-0">
+                                    <p class="font-bold text-sm text-[#16272b] break-words">{{ $item->judul }}</p>
+                                    <p class="text-slate-500 mt-0.5 break-words">
                                         {{ $item->kategori->nama_kategori ?? 'Umum' }} • {{ $item->tanggal_terbit->format('d M Y') }} • {{ $item->pendaftarans_count }} pendaftar
                                     </p>
                                 </div>
