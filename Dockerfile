@@ -8,10 +8,8 @@ WORKDIR /var/www/html
 
 COPY . .
 
-RUN composer install --no-dev --no-interaction --no-scripts --optimize-autoloader && php artisan package:discover --ansi || true
-
-RUN mkdir -p database && touch database/database.sqlite
+RUN mkdir -p database storage/framework/sessions storage/framework/views storage/framework/cache bootstrap/cache && touch database/database.sqlite && chmod -R 775 storage bootstrap/cache database
 
 EXPOSE 3000
 
-CMD php artisan config:clear && php artisan cache:clear && php artisan migrate --force && php artisan storage:link || true && php artisan serve --host=0.0.0.0 --port=${PORT:-3000}
+CMD composer install --no-dev --no-interaction --no-scripts --ignore-platform-reqs --optimize-autoloader; php artisan package:discover --ansi || true; php artisan migrate --force || true; php artisan storage:link || true; php artisan config:clear || true; php artisan cache:clear || true; php artisan serve --host=0.0.0.0 --port=${PORT:-3000}
