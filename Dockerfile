@@ -18,6 +18,8 @@ RUN mkdir -p database storage/framework/sessions storage/framework/views storage
     && touch database/database.sqlite \
     && chmod -R 777 storage bootstrap/cache database
 
+RUN printf "upload_max_filesize=12M\npost_max_size=12M\n" > /usr/local/etc/php/conf.d/uploads.ini
+
 EXPOSE 3000
 
 CMD ["sh", "-c", "php artisan config:clear || true; php artisan migrate --force || true; php artisan db:seed --force || true; php artisan storage:link || true; exec php -S 0.0.0.0:${PORT:-3000} -t public"]

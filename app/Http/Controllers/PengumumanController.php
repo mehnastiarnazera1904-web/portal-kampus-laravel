@@ -455,7 +455,7 @@ class PengumumanController extends Controller
             'info_pembayaran' => 'nullable|string|max:255',
             'status' => 'required|in:Terbit,Draft',
             'isi' => 'required|string',
-            'gambar' => 'nullable|image|max:2048',
+            'gambar' => 'nullable|image|max:10240',
         ]);
 
         $data['user_id'] = auth()->id();
@@ -517,7 +517,7 @@ class PengumumanController extends Controller
             'info_pembayaran' => 'nullable|string|max:255',
             'status' => 'required|in:Terbit,Draft',
             'isi' => 'required|string',
-            'gambar' => 'nullable|image|max:2048',
+            'gambar' => 'nullable|image|max:10240',
         ]);
 
         $data['biaya'] = (int) ($request->input('biaya') ?? 0);
@@ -585,7 +585,7 @@ class PengumumanController extends Controller
             'metode_pembayaran' => $isBerbayar ? 'required|in:qris,transfer' : 'nullable|string|max:30',
             'kanal_pembayaran' => $isBerbayar ? 'required|string|max:100' : 'nullable|string|max:100',
             'nama_pengirim' => $isBerbayar ? 'required|string|max:255' : 'nullable|string|max:255',
-            'bukti_bayar' => $isBerbayar ? 'required|image|max:2048' : 'nullable|image|max:2048',
+            'bukti_bayar' => $isBerbayar ? 'required|image|max:10240' : 'nullable|image|max:10240',
         ], [
             'kanal_pembayaran.required' => 'Aplikasi atau bank yang dipakai wajib diisi untuk kegiatan berbayar.',
             'nama_pengirim.required' => 'Nama pemilik akun wajib diisi untuk kegiatan berbayar.',
