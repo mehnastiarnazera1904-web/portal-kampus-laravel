@@ -32,12 +32,12 @@
         @include('pengumuman.partials.sidebar-mahasiswa')
     @endif
 
-    <div class="lg:pl-64 flex-1 flex flex-col min-w-0">
+    <div class="pl-14 sm:pl-56 lg:pl-64 flex-1 flex flex-col min-w-0">
         <!-- Topbar Tetap Saat Scroll -->
-        <header class="bg-white/95 backdrop-blur border-b border-slate-200/90 sticky top-0 z-20 h-16 flex items-center justify-between px-4 sm:px-6 lg:px-8 gap-4 shadow-2xs">
-            <h2 class="text-base sm:text-lg font-bold text-[#16272b] truncate">Dashboard</h2>
+        <header class="bg-white/95 backdrop-blur border-b border-slate-200/90 sticky top-0 z-20 h-16 flex items-center justify-between px-3 sm:px-6 lg:px-8 gap-2 sm:gap-4 shadow-2xs">
+            <h2 class="text-sm sm:text-lg font-bold text-[#16272b] truncate min-w-0">Dashboard</h2>
 
-            <div class="flex items-center gap-3 shrink-0">
+            <div class="flex items-center gap-2 sm:gap-3 shrink-0">
                 <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-200 text-xs shadow-2xs">
                     <span class="w-2 h-2 rounded-full bg-[#0e7c6d]"></span>
                     <span class="font-semibold text-[#0e7c6d]">{{ $isAdmin ? 'Admin' : 'Mahasiswa' }}</span>
@@ -47,27 +47,27 @@
 
                 <button type="button"
                         onclick="bukaModalKeluar()"
-                        class="px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 active:translate-y-0.5 text-white text-xs font-semibold shadow-xs transition cursor-pointer">
+                        class="px-3 sm:px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 active:translate-y-0.5 text-white text-xs font-semibold shadow-xs transition cursor-pointer">
                     Keluar
                 </button>
             </div>
         </header>
 
-        <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 flex-1">
+        <main class="max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-4 sm:space-y-6 flex-1 min-w-0">
 
             <!-- Alert Flash -->
             @if(session('success'))
-                <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-semibold shadow-2xs">
+                <div class="p-3.5 sm:p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs sm:text-sm font-semibold shadow-2xs">
                     {{ session('success') }}
                 </div>
             @endif
             @if(session('error'))
-                <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-sm font-semibold shadow-2xs">
+                <div class="p-3.5 sm:p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs sm:text-sm font-semibold shadow-2xs">
                     {{ session('error') }}
                 </div>
             @endif
             @if($errors->any())
-                <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-sm shadow-2xs">
+                <div class="p-3.5 sm:p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs sm:text-sm shadow-2xs">
                     <p class="font-bold mb-1">Periksa kembali isian form:</p>
                     <ul class="list-disc list-inside text-xs space-y-0.5">
                         @foreach($errors->all() as $err)
@@ -78,47 +78,47 @@
             @endif
 
             <!-- Hero Banner Teal & Navy dengan Corak Seimbang -->
-            <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#086b5e] via-[#142530] to-[#0f242e] text-white p-6 sm:p-7 shadow-[0_18px_38px_-14px_rgba(15,36,46,0.45)] ring-1 ring-inset ring-white/15">
+            <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#086b5e] via-[#142530] to-[#0f242e] text-white p-4 sm:p-7 shadow-[0_18px_38px_-14px_rgba(15,36,46,0.45)] ring-1 ring-inset ring-white/15">
                 <div aria-hidden="true" class="pointer-events-none absolute inset-y-0 right-0 w-full lg:w-3/4 pattern-starburst-hero opacity-55 [mask-image:linear-gradient(to_left,black_55%,transparent_100%)]"></div>
                 <div aria-hidden="true" class="pointer-events-none absolute -right-14 -top-14 w-56 h-56 rounded-full bg-teal-300/12 blur-2xl"></div>
 
-                <div class="relative z-10 flex flex-col xl:flex-row xl:items-center justify-between gap-6">
-                    <div class="space-y-2 max-w-2xl">
-                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-teal-200 text-xs font-semibold">
-                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-300"></span>
-                            Sistem Informasi Akademik &amp; Kemahasiswaan
+                <div class="relative z-10 flex flex-col xl:flex-row xl:items-center justify-between gap-4 sm:gap-6 min-w-0">
+                    <div class="space-y-1.5 sm:space-y-2 max-w-2xl min-w-0">
+                        <span class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full bg-white/10 border border-white/15 text-teal-200 text-[11px] sm:text-xs font-semibold">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-300 shrink-0"></span>
+                            <span class="truncate">Sistem Informasi Akademik &amp; Kemahasiswaan</span>
                         </span>
-                        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">
+                        <h1 class="text-lg sm:text-3xl font-bold tracking-tight break-words">
                             Halo, {{ auth()->user()->name }}
                         </h1>
-                        <p class="text-sm text-slate-200 leading-relaxed">
+                        <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
                             Pantau pengumuman resmi akademik, prestasi mahasiswa, seminar nasional, serta daftarkan diri kamu langsung pada kegiatan kampus yang tersedia.
                         </p>
                     </div>
 
                     <!-- Statistik Ringkas -->
-                    <div class="grid {{ $isAdmin ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-3' }} gap-3 shrink-0">
-                        <div class="bg-[#061419]/55 backdrop-blur border border-white/15 rounded-2xl p-4 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]">
-                            <p class="text-2xl font-bold text-white">{{ $statistik['total_pengumuman'] ?? $pengumumans->count() }}</p>
-                            <p class="text-xs text-teal-200 font-medium mt-0.5">Total Info</p>
+                    <div class="grid {{ $isAdmin ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-3' }} gap-2 sm:gap-3 shrink-0 min-w-0">
+                        <div class="bg-[#061419]/55 backdrop-blur border border-white/15 rounded-2xl p-2.5 sm:p-4 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] min-w-0">
+                            <p class="text-lg sm:text-2xl font-bold text-white">{{ $statistik['total_pengumuman'] ?? $pengumumans->count() }}</p>
+                            <p class="text-[11px] sm:text-xs text-teal-200 font-medium mt-0.5 leading-tight">Total Info</p>
                         </div>
-                        <div class="bg-[#061419]/55 backdrop-blur border border-white/15 rounded-2xl p-4 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]">
-                            <p class="text-2xl font-bold text-amber-300">{{ $statistik['menunggu_verifikasi'] ?? 0 }}</p>
-                            <p class="text-xs text-teal-200 font-medium mt-0.5">Menunggu Cek</p>
+                        <div class="bg-[#061419]/55 backdrop-blur border border-white/15 rounded-2xl p-2.5 sm:p-4 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] min-w-0">
+                            <p class="text-lg sm:text-2xl font-bold text-amber-300">{{ $statistik['menunggu_verifikasi'] ?? 0 }}</p>
+                            <p class="text-[11px] sm:text-xs text-teal-200 font-medium mt-0.5 leading-tight">Menunggu Cek</p>
                         </div>
                         @if($isAdmin)
-                            <div class="bg-[#061419]/55 backdrop-blur border border-white/15 rounded-2xl p-4 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]">
-                                <p class="text-2xl font-bold text-emerald-300">{{ $statistik['lunas'] ?? 0 }}</p>
-                                <p class="text-xs text-teal-200 font-medium mt-0.5">Lunas</p>
+                            <div class="bg-[#061419]/55 backdrop-blur border border-white/15 rounded-2xl p-2.5 sm:p-4 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] min-w-0">
+                                <p class="text-lg sm:text-2xl font-bold text-emerald-300">{{ $statistik['lunas'] ?? 0 }}</p>
+                                <p class="text-[11px] sm:text-xs text-teal-200 font-medium mt-0.5 leading-tight">Lunas</p>
                             </div>
-                            <div class="bg-[#061419]/55 backdrop-blur border border-white/15 rounded-2xl p-4 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]">
-                                <p class="text-2xl font-bold text-teal-200">{{ $statistik['total_pendaftar'] ?? 0 }}</p>
-                                <p class="text-xs text-teal-200 font-medium mt-0.5">Pendaftar</p>
+                            <div class="bg-[#061419]/55 backdrop-blur border border-white/15 rounded-2xl p-2.5 sm:p-4 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] min-w-0">
+                                <p class="text-lg sm:text-2xl font-bold text-teal-200">{{ $statistik['total_pendaftar'] ?? 0 }}</p>
+                                <p class="text-[11px] sm:text-xs text-teal-200 font-medium mt-0.5 leading-tight">Pendaftar</p>
                             </div>
                         @else
-                            <a href="{{ route('pengumuman.riwayat') }}" class="bg-[#061419]/55 hover:bg-[#061419]/75 backdrop-blur border border-white/15 rounded-2xl p-4 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] transition">
-                                <p class="text-2xl font-bold text-emerald-300">{{ $jumlahRiwayat ?? $riwayatPendaftaran->count() }}</p>
-                                <p class="text-xs text-teal-200 font-medium mt-0.5">Partisipasi Saya →</p>
+                            <a href="{{ route('pengumuman.riwayat') }}" class="bg-[#061419]/55 hover:bg-[#061419]/75 backdrop-blur border border-white/15 rounded-2xl p-2.5 sm:p-4 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] transition min-w-0">
+                                <p class="text-lg sm:text-2xl font-bold text-emerald-300">{{ $jumlahRiwayat ?? $riwayatPendaftaran->count() }}</p>
+                                <p class="text-[11px] sm:text-xs text-teal-200 font-medium mt-0.5 leading-tight">Partisipasi Saya →</p>
                             </a>
                         @endif
                     </div>
@@ -126,15 +126,15 @@
             </section>
 
             <!-- Filter & Chip Kategori -->
-            <section class="bg-white rounded-3xl border border-slate-200/80 p-5 sm:p-6 shadow-sm space-y-4">
-                <form action="{{ route('pengumuman.index') }}" method="GET" class="grid grid-cols-1 md:grid-cols-12 gap-3">
-                    <div class="{{ $isAdmin ? 'md:col-span-6' : 'md:col-span-4' }}">
+            <section class="bg-white rounded-3xl border border-slate-200/80 p-3.5 sm:p-6 shadow-sm space-y-3 sm:space-y-4 min-w-0">
+                <form action="{{ route('pengumuman.index') }}" method="GET" class="grid grid-cols-1 md:grid-cols-12 gap-2.5 sm:gap-3">
+                    <div class="{{ $isAdmin ? 'md:col-span-6' : 'md:col-span-4' }} min-w-0">
                         <input type="text" name="search" value="{{ request('search') }}"
                             placeholder="Cari judul, isi pengumuman, juara, atau narasumber..."
-                            class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-[#0e7c6d] focus:ring-2 focus:ring-teal-500/20 outline-none">
+                            class="w-full rounded-xl border border-slate-300 px-3 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm focus:border-[#0e7c6d] focus:ring-2 focus:ring-teal-500/20 outline-none">
                     </div>
-                    <div class="{{ $isAdmin ? 'md:col-span-4' : 'md:col-span-2' }}">
-                        <select name="kategori_id" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:border-[#0e7c6d] outline-none">
+                    <div class="{{ $isAdmin ? 'md:col-span-4' : 'md:col-span-2' }} min-w-0">
+                        <select name="kategori_id" class="w-full rounded-xl border border-slate-300 px-2.5 sm:px-3 py-2 sm:py-2.5 text-xs sm:text-sm focus:border-[#0e7c6d] outline-none">
                             <option value="">Semua Kategori</option>
                             @foreach($kategoris as $kat)
                                 <option value="{{ $kat->id }}" {{ (string) request('kategori_id') === (string) $kat->id ? 'selected' : '' }}>
@@ -144,8 +144,8 @@
                         </select>
                     </div>
                     @unless($isAdmin)
-                        <div class="md:col-span-2">
-                            <select name="status_pembayaran" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:border-[#0e7c6d] outline-none">
+                        <div class="md:col-span-2 min-w-0">
+                            <select name="status_pembayaran" class="w-full rounded-xl border border-slate-300 px-2.5 sm:px-3 py-2 sm:py-2.5 text-xs sm:text-sm focus:border-[#0e7c6d] outline-none">
                                 <option value="">Status Bayar</option>
                                 @foreach(['Gratis', 'Menunggu Verifikasi', 'Lunas', 'Ditolak'] as $stBayar)
                                     <option value="{{ $stBayar }}" {{ request('status_pembayaran') === $stBayar ? 'selected' : '' }}>
@@ -154,8 +154,8 @@
                                 @endforeach
                             </select>
                         </div>
-                        <div class="md:col-span-2">
-                            <select name="status_kehadiran" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:border-[#0e7c6d] outline-none">
+                        <div class="md:col-span-2 min-w-0">
+                            <select name="status_kehadiran" class="w-full rounded-xl border border-slate-300 px-2.5 sm:px-3 py-2 sm:py-2.5 text-xs sm:text-sm focus:border-[#0e7c6d] outline-none">
                                 <option value="">Status Hadir</option>
                                 @foreach(['Terdaftar', 'Hadir', 'Dibatalkan'] as $stHadir)
                                     <option value="{{ $stHadir }}" {{ request('status_kehadiran') === $stHadir ? 'selected' : '' }}>
@@ -165,25 +165,25 @@
                             </select>
                         </div>
                     @endunless
-                    <div class="md:col-span-2 flex gap-2">
-                        <button type="submit" class="flex-1 bg-[#0e7c6d] hover:bg-[#0b6357] text-white font-semibold text-sm rounded-xl px-4 py-2.5 transition cursor-pointer">
+                    <div class="md:col-span-2 flex gap-2 min-w-0">
+                        <button type="submit" class="flex-1 bg-[#0e7c6d] hover:bg-[#0b6357] text-white font-semibold text-xs sm:text-sm rounded-xl px-3 sm:px-4 py-2 sm:py-2.5 transition cursor-pointer">
                             Filter
                         </button>
-                        <a href="{{ route('pengumuman.index') }}" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold flex items-center justify-center">
+                        <a href="{{ route('pengumuman.index') }}" class="px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold flex items-center justify-center">
                             Reset
                         </a>
                     </div>
                 </form>
 
                 <!-- Chip Kategori -->
-                <div class="flex flex-wrap items-center gap-2 pt-1">
+                <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 pt-1">
                     <a href="{{ route('pengumuman.index') }}"
-                        class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition {{ !request('kategori_id') ? 'bg-[#16272b] text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200' }}">
+                        class="px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold transition {{ !request('kategori_id') ? 'bg-[#16272b] text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200' }}">
                         Semua
                     </a>
                     @foreach($kategoris as $kat)
                         <a href="{{ route('pengumuman.index', ['kategori_id' => $kat->id]) }}"
-                            class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition {{ (string) request('kategori_id') === (string) $kat->id ? 'bg-[#0e7c6d] text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200' }}">
+                            class="px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold transition {{ (string) request('kategori_id') === (string) $kat->id ? 'bg-[#0e7c6d] text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200' }}">
                             {{ $kat->nama_kategori }} ({{ $kat->pengumumans_count }})
                         </a>
                     @endforeach
@@ -191,13 +191,13 @@
             </section>
 
             <!-- Grid Daftar Pengumuman (3 Kartu per Baris di Desktop) -->
-            <section class="space-y-4">
-                <div class="flex flex-wrap items-center justify-between gap-3">
-                    <h2 class="text-xl font-bold text-[#16272b]">Daftar Pengumuman &amp; Berita Terbaru</h2>
-                    <div class="flex items-center gap-3">
-                        <span class="text-xs font-medium text-slate-500">Menampilkan {{ $pengumumans->count() }} informasi</span>
+            <section class="space-y-3 sm:space-y-4 min-w-0">
+                <div class="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
+                    <h2 class="text-base sm:text-xl font-bold text-[#16272b]">Daftar Pengumuman &amp; Berita Terbaru</h2>
+                    <div class="flex items-center gap-2 sm:gap-3">
+                        <span class="text-[11px] sm:text-xs font-medium text-slate-500">Menampilkan {{ $pengumumans->count() }} informasi</span>
                         @if($isAdmin)
-                            <a href="{{ route('pengumuman.tambah-berita') }}" class="px-3.5 py-2 rounded-xl bg-[#0e7c6d] hover:bg-[#0b6357] text-white text-xs font-semibold transition">
+                            <a href="{{ route('pengumuman.tambah-berita') }}" class="px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-xl bg-[#0e7c6d] hover:bg-[#0b6357] text-white text-xs font-semibold transition">
                                 + Tambah Berita
                             </a>
                         @endif
@@ -205,41 +205,41 @@
                 </div>
 
                 @if($pengumumans->isEmpty())
-                    <div class="bg-white rounded-3xl border border-slate-200 p-12 text-center space-y-2">
-                        <p class="text-lg font-bold text-slate-700">Belum ada pengumuman yang sesuai filter</p>
-                        <p class="text-sm text-slate-500">Coba ubah kata kunci pencarian atau pilih kategori lain.</p>
+                    <div class="bg-white rounded-3xl border border-slate-200 p-8 sm:p-12 text-center space-y-2">
+                        <p class="text-sm sm:text-lg font-bold text-slate-700">Belum ada pengumuman yang sesuai filter</p>
+                        <p class="text-xs sm:text-sm text-slate-500">Coba ubah kata kunci pencarian atau pilih kategori lain.</p>
                     </div>
                 @else
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
                         @foreach($pengumumans as $item)
                             @php
                                 $sisaKuota = $item->kuota ? max(0, $item->kuota - $item->pendaftarans_count) : null;
                                 $lewatBatas = $item->batas_daftar && now()->startOfDay()->gt($item->batas_daftar);
                                 $biayaAcara = (int) ($item->biaya ?? 0);
                             @endphp
-                            <article class="bg-white rounded-3xl border {{ $item->is_pinned ? 'border-amber-400 ring-2 ring-amber-200/60' : 'border-slate-200/90' }} overflow-hidden shadow-sm hover:shadow-[0_14px_28px_-10px_rgba(15,36,46,0.14)] hover:-translate-y-0.5 transition-all duration-200 flex flex-col">
+                            <article class="bg-white rounded-3xl border {{ $item->is_pinned ? 'border-amber-400 ring-2 ring-amber-200/60' : 'border-slate-200/90' }} overflow-hidden shadow-sm hover:shadow-[0_14px_28px_-10px_rgba(15,36,46,0.14)] hover:-translate-y-0.5 transition-all duration-200 flex flex-col min-w-0">
                                 <!-- Thumbnail -->
-                                <div class="relative h-44 bg-gradient-to-br from-[#086b5e] via-[#142530] to-[#0f242e] overflow-hidden">
+                                <div class="relative h-36 sm:h-44 bg-gradient-to-br from-[#086b5e] via-[#142530] to-[#0f242e] overflow-hidden">
                                     @if($item->gambar)
                                         <img src="{{ asset('storage/' . $item->gambar) }}" alt="{{ $item->judul }}" class="w-full h-full object-cover">
                                     @else
                                         <div aria-hidden="true" class="pointer-events-none absolute inset-0 pattern-starburst-subtle opacity-45"></div>
-                                        <div class="relative z-10 w-full h-full flex items-center justify-center text-white/85 text-xs font-semibold px-6 text-center">
+                                        <div class="relative z-10 w-full h-full flex items-center justify-center text-white/85 text-xs font-semibold px-4 sm:px-6 text-center">
                                             {{ $item->kategori->nama_kategori ?? 'Informasi Kampus' }}
                                         </div>
                                     @endif
 
-                                    <div class="relative z-10 absolute top-3 left-3 flex flex-wrap gap-1.5">
-                                        <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-[#16272b]/90 text-teal-200 backdrop-blur">
+                                    <div class="relative z-10 absolute top-2.5 left-2.5 sm:top-3 sm:left-3 flex flex-wrap gap-1.5">
+                                        <span class="px-2.5 sm:px-3 py-1 rounded-full text-[10.5px] sm:text-[11px] font-semibold bg-[#16272b]/90 text-teal-200 backdrop-blur">
                                             {{ $item->kategori->nama_kategori ?? 'Umum' }}
                                         </span>
                                         @if($item->is_pinned)
-                                            <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-400 text-slate-900 shadow">
+                                            <span class="px-2.5 py-1 rounded-full text-[10.5px] sm:text-[11px] font-semibold bg-amber-400 text-slate-900 shadow">
                                                 Disematkan
                                             </span>
                                         @endif
                                         @if($item->status === 'Draft')
-                                            <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-rose-600 text-white">
+                                            <span class="px-2.5 py-1 rounded-full text-[10.5px] sm:text-[11px] font-semibold bg-rose-600 text-white">
                                                 Draft
                                             </span>
                                         @endif
@@ -247,9 +247,9 @@
                                 </div>
 
                                 <!-- Konten Kartu -->
-                                <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
-                                    <div class="space-y-2.5">
-                                        <div class="flex items-center justify-between gap-2 text-xs text-slate-500">
+                                <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between space-y-3 sm:space-y-4 min-w-0">
+                                    <div class="space-y-2 sm:space-y-2.5 min-w-0">
+                                        <div class="flex items-center justify-between gap-2 text-[11px] sm:text-xs text-slate-500">
                                             <span>{{ $item->tanggal_terbit->format('d M Y') }}</span>
                                             @if($item->bisa_daftar)
                                                 <span class="font-semibold {{ $biayaAcara > 0 ? 'text-amber-700' : 'text-[#0e7c6d]' }}">
@@ -259,7 +259,7 @@
                                         </div>
 
                                         @if($item->bisa_daftar)
-                                            <div class="text-xs">
+                                            <div class="text-[11px] sm:text-xs">
                                                 @if($lewatBatas)
                                                     <span class="text-rose-600 font-semibold">Pendaftaran tutup</span>
                                                 @elseif(!is_null($sisaKuota))
@@ -272,14 +272,14 @@
                                             </div>
                                         @endif
 
-                                        <h3 class="font-bold text-base text-[#16272b] line-clamp-2 leading-snug">
+                                        <h3 class="font-bold text-sm sm:text-base text-[#16272b] line-clamp-2 leading-snug break-words">
                                             <a href="{{ route('pengumuman.show', $item->id) }}" class="hover:text-[#0e7c6d] transition">
                                                 {{ $item->judul }}
                                             </a>
                                         </h3>
 
                                         @if($item->pemenang_atau_pembicara)
-                                            <p class="text-xs text-slate-700 bg-slate-100 border border-slate-200/80 rounded-lg px-3 py-1.5 line-clamp-1">
+                                            <p class="text-[11px] sm:text-xs text-slate-700 bg-slate-100 border border-slate-200/80 rounded-lg px-2.5 sm:px-3 py-1.5 line-clamp-1">
                                                 <span class="font-semibold text-[#0e7c6d]">Keterangan:</span> {{ $item->pemenang_atau_pembicara }}
                                             </p>
                                         @endif
@@ -290,19 +290,19 @@
                                     </div>
 
                                     <!-- Footer Kartu: Apresiasi, Bookmark, Detail -->
-                                    <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
-                                        <div class="flex items-center gap-1.5">
+                                    <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                                        <div class="flex flex-wrap items-center gap-1.5">
                                             @unless($isAdmin)
                                                 <form action="{{ route('pengumuman.apresiasi', $item->id) }}" method="POST">
                                                     @csrf
-                                                    <button type="submit" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer {{ in_array($item->id, $apresiasiIds) ? 'bg-[#0e7c6d] text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200' }}">
+                                                    <button type="submit" class="px-2.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-semibold transition cursor-pointer {{ in_array($item->id, $apresiasiIds) ? 'bg-[#0e7c6d] text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200' }}">
                                                         Apresiasi ({{ $item->apresiasis_count }})
                                                     </button>
                                                 </form>
 
                                                 <form action="{{ route('pengumuman.bookmark', $item->id) }}" method="POST">
                                                     @csrf
-                                                    <button type="submit" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer {{ in_array($item->id, $bookmarkedIds) ? 'bg-[#16272b] text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200' }}">
+                                                    <button type="submit" class="px-2.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-semibold transition cursor-pointer {{ in_array($item->id, $bookmarkedIds) ? 'bg-[#16272b] text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200' }}">
                                                         {{ in_array($item->id, $bookmarkedIds) ? 'Tersimpan' : 'Simpan' }}
                                                     </button>
                                                 </form>
@@ -313,7 +313,7 @@
                                             @endunless
                                         </div>
 
-                                        <a href="{{ route('pengumuman.show', $item->id) }}" class="text-xs font-bold text-[#0e7c6d] hover:underline">
+                                        <a href="{{ route('pengumuman.show', $item->id) }}" class="text-[11px] sm:text-xs font-bold text-[#0e7c6d] hover:underline">
                                             {{ $isAdmin ? 'Kelola & Detail →' : 'Lihat Detail →' }}
                                         </a>
                                     </div>
