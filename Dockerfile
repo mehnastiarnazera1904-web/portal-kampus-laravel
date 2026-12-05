@@ -1,6 +1,8 @@
 ﻿FROM php:8.4-cli
 
-RUN apt-get update && apt-get install -y git unzip libzip-dev libsqlite3-dev && docker-php-ext-install zip pdo pdo_sqlite
+RUN apt-get update && apt-get install -y git unzip libzip-dev libsqlite3-dev \
+    && docker-php-ext-install zip pdo pdo_sqlite pdo_mysql \
+    && rm -rf /var/lib/apt/lists/*
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
@@ -8,10 +10,14 @@ WORKDIR /var/www/html
 
 COPY . .
 
-RUN git config --global --add safe.directory /var/www/html && composer install --no-dev --no-interaction --no-scripts --ignore-platform-reqs --optimize-autoloader && php artisan package:discover --ansi || true
+RUN git config --global --add safe.directory /var/www/html \
+    && composer install --no-dev --no-interaction --no-scripts --ignore-platform-reqs --optimize-autoloader \
+    && php artisan package:discover --ansi || true
 
-RUN mkdir -p database storage/framework/sessions storage/framework/views storage/framework/cache bootstrap/cache && touch database/database.sqlite && chmod -R 777 storage bootstrap/cache database
+RUN mkdir -p database storage/framework/sessions storage/framework/views storage/framework/cache bootstrap/cache \
+    && touch database/database.sqlite \
+    && chmod -R 777 storage bootstrap/cache database
 
 EXPOSE 3000
 
-CMD php artisan config:clear || true; php artisan migrate --force || true; php artisan db:seed --force || true; php artisan storage:link || true; exec php -S 0.0.0.0:${PORT:-3000} -t public
+CMD ["sh", "-c", "php artisan config:clear || true; php artisan migrate --force || true; php artisan db:seed --force || true; php artisan storage:link || true; exec php -S 0.0.0.0:${PORT:-3000} -t public"]
