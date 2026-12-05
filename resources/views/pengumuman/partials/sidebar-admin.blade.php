@@ -5,11 +5,11 @@
     $menungguCekAdmin = (int) ($menungguCekAdmin ?? ($statsAdmin['menunggu_verifikasi'] ?? 0));
     $lunasAdmin = (int) ($lunasAdmin ?? ($statsAdmin['lunas'] ?? 0));
 
-    $urlVerifikasiBayar = \Illuminate\Support\Facades\Route::has('pengumuman.verifikasi-bayar')
-        ? route('pengumuman.verifikasi-bayar')
-        : (\Illuminate\Support\Facades\Route::has('pengumuman.verifikasi')
-            ? route('pengumuman.verifikasi')
-            : url('/pengumuman?status_pembayaran=Menunggu+Verifikasi'));
+    $urlVerifikasiBayar = \Illuminate\Support\Facades\Route::has('pengumuman.verifikasi-pembayaran')
+        ? route('pengumuman.verifikasi-pembayaran')
+        : (\Illuminate\Support\Facades\Route::has('pengumuman.verifikasi-bayar')
+            ? route('pengumuman.verifikasi-bayar')
+            : url('/pengumuman/verifikasi-pembayaran'));
 @endphp
 
 <style>
@@ -99,9 +99,9 @@
 
             <!-- Verifikasi Bayar -->
             <a href="{{ $urlVerifikasiBayar }}"
-                @if(request()->routeIs('pengumuman.verifikasi-bayar') || request()->routeIs('pengumuman.verifikasi')) aria-current="page" @endif
+                @if(request()->routeIs('pengumuman.verifikasi-pembayaran') || request()->routeIs('pengumuman.verifikasi-bayar')) aria-current="page" @endif
                 title="Verifikasi Bayar"
-                class="flex items-center justify-center sm:justify-between px-2 sm:px-3.5 py-2.5 rounded-xl text-xs font-semibold transition {{ request()->routeIs('pengumuman.verifikasi-bayar') || request()->routeIs('pengumuman.verifikasi') ? 'bg-white/15 text-white ring-1 ring-teal-300/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.14)]' : 'text-slate-200 hover:bg-white/10 hover:text-white' }}">
+                class="flex items-center justify-center sm:justify-between px-2 sm:px-3.5 py-2.5 rounded-xl text-xs font-semibold transition {{ request()->routeIs('pengumuman.verifikasi-pembayaran') || request()->routeIs('pengumuman.verifikasi-bayar') ? 'bg-white/15 text-white ring-1 ring-teal-300/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.14)]' : 'text-slate-200 hover:bg-white/10 hover:text-white' }}">
                 <span class="flex items-center gap-3 min-w-0">
                     <svg class="w-4 h-4 shrink-0 text-teal-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -116,17 +116,17 @@
             </a>
 
             <!-- Profil Admin -->
-            <a href="{{ route('pengumuman.profil') }}"
-                @if(request()->routeIs('pengumuman.profil')) aria-current="page" @endif
+            <a href="{{ route('pengumuman.profil-admin') }}"
+                @if(request()->routeIs('pengumuman.profil-admin')) aria-current="page" @endif
                 title="Profil Admin"
-                class="flex items-center justify-center sm:justify-between px-2 sm:px-3.5 py-2.5 rounded-xl text-xs font-semibold transition {{ request()->routeIs('pengumuman.profil') ? 'bg-white/15 text-white ring-1 ring-teal-300/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.14)]' : 'text-slate-200 hover:bg-white/10 hover:text-white' }}">
+                class="flex items-center justify-center sm:justify-between px-2 sm:px-3.5 py-2.5 rounded-xl text-xs font-semibold transition {{ request()->routeIs('pengumuman.profil-admin') ? 'bg-white/15 text-white ring-1 ring-teal-300/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.14)]' : 'text-slate-200 hover:bg-white/10 hover:text-white' }}">
                 <span class="flex items-center gap-3 min-w-0">
                     <svg class="w-4 h-4 shrink-0 text-teal-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                     </svg>
                     <span class="sidebar-admin-label hidden sm:inline truncate">Profil Admin</span>
                 </span>
-                @if(request()->routeIs('pengumuman.profil'))
+                @if(request()->routeIs('pengumuman.profil-admin'))
                     <span class="sidebar-admin-label hidden sm:inline-block w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
                 @endif
             </a>
