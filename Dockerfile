@@ -1,4 +1,4 @@
-﻿FROM php:8.2-cli
+﻿FROM php:8.4-cli
 
 RUN apt-get update && apt-get install -y git unzip libzip-dev libsqlite3-dev && docker-php-ext-install zip pdo pdo_sqlite
 
@@ -8,8 +8,10 @@ WORKDIR /var/www/html
 
 COPY . .
 
-RUN mkdir -p database storage/framework/sessions storage/framework/views storage/framework/cache bootstrap/cache && touch database/database.sqlite && chmod -R 775 storage bootstrap/cache database
+RUN git config --global --add safe.directory /var/www/html && composer install --no-dev --no-interaction --no-scripts --ignore-platform-reqs --optimize-autoloader && php artisan package:discover --ansi || true
+
+RUN mkdir -p database storage/framework/sessions storage/framework/views storage/framework/cache bootstrap/cache && touch database/database.sqlite && chmod -R 777 storage bootstrap/cache database
 
 EXPOSE 3000
 
-CMD composer install --no-dev --no-interaction --no-scripts --ignore-platform-reqs --optimize-autoloader; php artisan package:discover --ansi || true; php artisan migrate --force || true; php artisan storage:link || true; php artisan config:clear || true; php artisan cache:clear || true; php artisan serve --host=0.0.0.0 --port=${PORT:-3000}
+CMD php artisan config:clear || true; php artisan migrate --force || true; php artisan storage:link || true; exec php -S 0.0.0.0:${PORT:-3000} -t public
