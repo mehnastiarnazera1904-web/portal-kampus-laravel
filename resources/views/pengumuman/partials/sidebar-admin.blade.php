@@ -133,26 +133,34 @@
         </nav>
     </div>
 
-    <!-- Ringkasan Admin di Bagian Bawah Sidebar (Hanya Muncul Saat Diperluas / sm+) -->
+    <!-- Ringkasan Admin di Bagian Bawah Sidebar (Bisa Diklik) -->
     <div class="sidebar-admin-label hidden sm:block relative z-10 p-4 border-t border-white/10 space-y-2 shrink-0 bg-[#061419]/35">
         <p class="px-1 text-[10px] font-bold uppercase tracking-wider text-teal-200/80">Ringkasan Admin</p>
         <div class="grid grid-cols-2 gap-2 text-center">
-            <div class="rounded-xl bg-white/10 p-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+            <a href="{{ route('pengumuman.index') }}"
+               title="Lihat semua pengumuman"
+               class="block rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 p-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition cursor-pointer">
                 <p class="text-sm font-bold text-white">{{ $totalPengumumanAdmin }}</p>
                 <p class="text-[10px] text-slate-200">Pengumuman</p>
-            </div>
-            <div class="rounded-xl bg-white/10 p-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+            </a>
+            <a href="{{ $urlVerifikasiBayar }}"
+               title="Lihat daftar pendaftar"
+               class="block rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 p-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition cursor-pointer">
                 <p class="text-sm font-bold text-teal-200">{{ $totalPendaftarAdmin }}</p>
                 <p class="text-[10px] text-slate-200">Pendaftar</p>
-            </div>
-            <div class="rounded-xl bg-white/10 p-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+            </a>
+            <a href="{{ $urlVerifikasiBayar }}"
+               title="Cek pembayaran yang menunggu verifikasi"
+               class="block rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 p-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition cursor-pointer">
                 <p class="text-sm font-bold text-amber-300">{{ $menungguCekAdmin }}</p>
                 <p class="text-[10px] text-slate-200">Menunggu Cek</p>
-            </div>
-            <div class="rounded-xl bg-white/10 p-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+            </a>
+            <a href="{{ $urlVerifikasiBayar }}"
+               title="Lihat pendaftaran berstatus lunas"
+               class="block rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 p-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition cursor-pointer">
                 <p class="text-sm font-bold text-emerald-300">{{ $lunasAdmin }}</p>
                 <p class="text-[10px] text-slate-200">Lunas</p>
-            </div>
+            </a>
         </div>
     </div>
 </aside>
@@ -216,6 +224,7 @@
         if (window.innerWidth >= 640) {
             const backdrop = document.getElementById('backdropSidebarAdminHp');
             if (backdrop) backdrop.classList.add('hidden');
+            setSidebarAdminHpExpanded(false);
         }
     });
 </script>

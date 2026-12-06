@@ -26,6 +26,11 @@
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col selection:bg-[#0e7c6d]/20 selection:text-[#0b6357]">
 
+    @php
+        $apresiasiList = $apresiasiIds ?? [];
+        $bookmarkList = $bookmarkedIds ?? [];
+    @endphp
+
     @if($isAdmin)
         @include('pengumuman.partials.sidebar-admin')
     @else
@@ -96,28 +101,33 @@
                         </p>
                     </div>
 
-                    <!-- Statistik Ringkas -->
+                    <!-- Statistik Ringkas (Bisa Diklik) -->
                     <div class="grid {{ $isAdmin ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-3' }} gap-2 sm:gap-3 shrink-0 min-w-0">
-                        <div class="bg-[#061419]/55 backdrop-blur border border-white/15 rounded-2xl p-2.5 sm:p-4 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] min-w-0">
+                        <a href="{{ route('pengumuman.index') }}" class="bg-[#061419]/55 hover:bg-[#061419]/75 backdrop-blur border border-white/15 rounded-2xl p-2.5 sm:p-4 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] transition active:scale-95 min-w-0">
                             <p class="text-lg sm:text-2xl font-bold text-white">{{ $statistik['total_pengumuman'] ?? $pengumumans->count() }}</p>
-                            <p class="text-[11px] sm:text-xs text-teal-200 font-medium mt-0.5 leading-tight">Total Info</p>
-                        </div>
-                        <div class="bg-[#061419]/55 backdrop-blur border border-white/15 rounded-2xl p-2.5 sm:p-4 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] min-w-0">
-                            <p class="text-lg sm:text-2xl font-bold text-amber-300">{{ $statistik['menunggu_verifikasi'] ?? 0 }}</p>
-                            <p class="text-[11px] sm:text-xs text-teal-200 font-medium mt-0.5 leading-tight">Menunggu Cek</p>
-                        </div>
+                            <p class="text-[11px] sm:text-xs text-teal-200 font-medium mt-0.5 leading-tight">Total Info →</p>
+                        </a>
+
                         @if($isAdmin)
-                            <div class="bg-[#061419]/55 backdrop-blur border border-white/15 rounded-2xl p-2.5 sm:p-4 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] min-w-0">
+                            <a href="{{ route('pengumuman.verifikasi-pembayaran') }}" class="bg-[#061419]/55 hover:bg-[#061419]/75 backdrop-blur border border-white/15 rounded-2xl p-2.5 sm:p-4 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] transition active:scale-95 min-w-0">
+                                <p class="text-lg sm:text-2xl font-bold text-amber-300">{{ $statistik['menunggu_verifikasi'] ?? 0 }}</p>
+                                <p class="text-[11px] sm:text-xs text-teal-200 font-medium mt-0.5 leading-tight">Menunggu Cek →</p>
+                            </a>
+                            <a href="{{ route('pengumuman.verifikasi-pembayaran') }}" class="bg-[#061419]/55 hover:bg-[#061419]/75 backdrop-blur border border-white/15 rounded-2xl p-2.5 sm:p-4 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] transition active:scale-95 min-w-0">
                                 <p class="text-lg sm:text-2xl font-bold text-emerald-300">{{ $statistik['lunas'] ?? 0 }}</p>
-                                <p class="text-[11px] sm:text-xs text-teal-200 font-medium mt-0.5 leading-tight">Lunas</p>
-                            </div>
-                            <div class="bg-[#061419]/55 backdrop-blur border border-white/15 rounded-2xl p-2.5 sm:p-4 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] min-w-0">
+                                <p class="text-[11px] sm:text-xs text-teal-200 font-medium mt-0.5 leading-tight">Lunas →</p>
+                            </a>
+                            <a href="{{ route('pengumuman.verifikasi-pembayaran') }}" class="bg-[#061419]/55 hover:bg-[#061419]/75 backdrop-blur border border-white/15 rounded-2xl p-2.5 sm:p-4 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] transition active:scale-95 min-w-0">
                                 <p class="text-lg sm:text-2xl font-bold text-teal-200">{{ $statistik['total_pendaftar'] ?? 0 }}</p>
-                                <p class="text-[11px] sm:text-xs text-teal-200 font-medium mt-0.5 leading-tight">Pendaftar</p>
-                            </div>
+                                <p class="text-[11px] sm:text-xs text-teal-200 font-medium mt-0.5 leading-tight">Pendaftar →</p>
+                            </a>
                         @else
-                            <a href="{{ route('pengumuman.riwayat') }}" class="bg-[#061419]/55 hover:bg-[#061419]/75 backdrop-blur border border-white/15 rounded-2xl p-2.5 sm:p-4 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] transition min-w-0">
-                                <p class="text-lg sm:text-2xl font-bold text-emerald-300">{{ $jumlahRiwayat ?? $riwayatPendaftaran->count() }}</p>
+                            <a href="{{ route('pengumuman.riwayat') }}" class="bg-[#061419]/55 hover:bg-[#061419]/75 backdrop-blur border border-white/15 rounded-2xl p-2.5 sm:p-4 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] transition active:scale-95 min-w-0">
+                                <p class="text-lg sm:text-2xl font-bold text-amber-300">{{ $statistik['menunggu_verifikasi'] ?? 0 }}</p>
+                                <p class="text-[11px] sm:text-xs text-teal-200 font-medium mt-0.5 leading-tight">Menunggu Cek →</p>
+                            </a>
+                            <a href="{{ route('pengumuman.riwayat') }}" class="bg-[#061419]/55 hover:bg-[#061419]/75 backdrop-blur border border-white/15 rounded-2xl p-2.5 sm:p-4 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] transition active:scale-95 min-w-0">
+                                <p class="text-lg sm:text-2xl font-bold text-emerald-300">{{ $jumlahRiwayat ?? ($riwayatPendaftaran->count() ?? 0) }}</p>
                                 <p class="text-[11px] sm:text-xs text-teal-200 font-medium mt-0.5 leading-tight">Partisipasi Saya →</p>
                             </a>
                         @endif
@@ -234,7 +244,7 @@
                                 <!-- Thumbnail -->
                                 <div class="relative h-36 sm:h-44 bg-gradient-to-br from-[#086b5e] via-[#142530] to-[#0f242e] overflow-hidden">
                                     @if($gambarUrl)
-                                        <img src="{{ $gambarUrl }}" alt="{{ $item->judul }}" class="w-full h-full object-cover" loading="lazy">
+                                        <img src="{{ $gambarUrl }}" alt="{{ $item->judul }}" class="w-full h-full object-cover" loading="lazy" decoding="async">
                                     @else
                                         <div aria-hidden="true" class="pointer-events-none absolute inset-0 pattern-starburst-subtle opacity-45"></div>
                                         <div class="relative z-10 w-full h-full flex items-center justify-center text-white/85 text-xs font-semibold px-4 sm:px-6 text-center">
@@ -308,15 +318,15 @@
                                             @unless($isAdmin)
                                                 <form action="{{ route('pengumuman.apresiasi', $item->id) }}" method="POST">
                                                     @csrf
-                                                    <button type="submit" class="px-2.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-semibold transition cursor-pointer {{ in_array($item->id, $apresiasiIds) ? 'bg-[#0e7c6d] text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200' }}">
+                                                    <button type="submit" class="px-2.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-semibold transition cursor-pointer {{ in_array($item->id, $apresiasiList) ? 'bg-[#0e7c6d] text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200' }}">
                                                         Apresiasi ({{ $item->apresiasis_count }})
                                                     </button>
                                                 </form>
 
                                                 <form action="{{ route('pengumuman.bookmark', $item->id) }}" method="POST">
                                                     @csrf
-                                                    <button type="submit" class="px-2.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-semibold transition cursor-pointer {{ in_array($item->id, $bookmarkedIds) ? 'bg-[#16272b] text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200' }}">
-                                                        {{ in_array($item->id, $bookmarkedIds) ? 'Tersimpan' : 'Simpan' }}
+                                                    <button type="submit" class="px-2.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-semibold transition cursor-pointer {{ in_array($item->id, $bookmarkList) ? 'bg-[#16272b] text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200' }}">
+                                                        {{ in_array($item->id, $bookmarkList) ? 'Tersimpan' : 'Simpan' }}
                                                     </button>
                                                 </form>
                                             @else
