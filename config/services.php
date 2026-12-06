@@ -8,9 +8,7 @@ return [
     |--------------------------------------------------------------------------
     |
     | This file is for storing the credentials for third party services such
-    | as Resend, Postmark, AWS, and more. This file provides the de facto
-    | location for this type of information, allowing packages to have
-    | a conventional file to locate the various service credentials.
+    | as Resend, Postmark, AWS, and more.
     |
     */
 
@@ -39,7 +37,10 @@ return [
         'cloud_name' => env('CLOUDINARY_CLOUD_NAME'),
         'api_key' => env('CLOUDINARY_API_KEY'),
         'api_secret' => env('CLOUDINARY_API_SECRET'),
-        'folder' => env('CLOUDINARY_UPLOAD_FOLDER', 'portal-kampus/bukti-bayar'),
+        'folder' => env(
+            'CLOUDINARY_UPLOAD_FOLDER',
+            'portal-kampus/bukti-bayar'
+        ),
     ],
 
 ];

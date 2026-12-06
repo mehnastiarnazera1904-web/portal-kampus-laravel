@@ -49,43 +49,117 @@ class PengumumanController extends Controller
     }
 
     private function uploadBuktiBayarKeCloudinary(UploadedFile $file): ?string
-    {
-        $cloudName = config('services.cloudinary.cloud_name');
-        $apiKey = config('services.cloudinary.api_key');
-        $apiSecret = config('services.cloudinary.api_secret');
-        $folder = config('services.cloudinary.folder', 'portal-kampus/bukti-bayar');
+{
+    $cloudName = trim((string) config('services.cloudinary.cloud_name'));
+    $apiKey = trim((string) config('services.cloudinary.api_key'));
+    $apiSecret = trim((string) config('services.cloudinary.api_secret'));
 
-        if (! $cloudName || ! $apiKey || ! $apiSecret) {
-            return null;
-        }
+    $folder = trim((string) config(
+        'services.cloudinary.folder',
+        'portal-kampus/bukti-bayar'
+    ));
 
-        $timestamp = time();
-        $paramsToSign = [
-            'folder' => $folder,
-            'timestamp' => $timestamp,
-        ];
-        ksort($paramsToSign);
+    // Pastikan kredensial Cloudinary tersedia.
+    if ($cloudName === '' || $apiKey === '' || $apiSecret === '') {
+        \Illuminate\Support\Facades\Log::error(
+            'Cloudinary gagal: konfigurasi credentials belum lengkap.'
+        );
 
-        $signatureBase = urldecode(http_build_query($paramsToSign)) . $apiSecret;
-        $signature = sha1($signatureBase);
-
-        $response = Http::attach(
-            'file',
-            file_get_contents($file->getRealPath()),
-            $file->getClientOriginalName()
-        )->post("https://api.cloudinary.com/v1_1/{$cloudName}/image/upload", [
-            'api_key' => $apiKey,
-            'timestamp' => $timestamp,
-            'folder' => $folder,
-            'signature' => $signature,
-        ]);
-
-        if (! $response->successful()) {
-            return null;
-        }
-
-        return $response->json('secure_url');
+        return null;
     }
+
+    // Pastikan file upload valid dan bisa dibaca.
+    $filePath = $file->getRealPath();
+
+    if (! $filePath || ! is_readable($filePath)) {
+        \Illuminate\Support\Facades\Log::error(
+            'Cloudinary gagal: file bukti pembayaran tidak dapat dibaca.'
+        );
+
+        return null;
+    }
+
+    $fileContents = file_get_contents($filePath);
+
+    if ($fileContents === false) {
+        \Illuminate\Support\Facades\Log::error(
+            'Cloudinary gagal: file_get_contents tidak berhasil.'
+        );
+
+        return null;
+    }
+
+    $timestamp = time();
+
+    // Parameter yang digunakan untuk signature Cloudinary.
+    $paramsToSign = [
+        'folder' => $folder,
+        'timestamp' => $timestamp,
+    ];
+
+    ksort($paramsToSign);
+
+    $signatureBase = collect($paramsToSign)
+        ->map(fn ($value, $key) => $key . '=' . $value)
+        ->implode('&');
+
+    $signature = sha1($signatureBase . $apiSecret);
+
+    try {
+        $response = \Illuminate\Support\Facades\Http::timeout(60)
+            ->connectTimeout(15)
+            ->attach(
+                'file',
+                $fileContents,
+                $file->getClientOriginalName()
+            )
+            ->post(
+                "https://api.cloudinary.com/v1_1/{$cloudName}/image/upload",
+                [
+                    'api_key' => $apiKey,
+                    'timestamp' => $timestamp,
+                    'folder' => $folder,
+                    'signature' => $signature,
+                ]
+            );
+
+        // Catat detail jika Cloudinary menolak upload.
+        if (! $response->successful()) {
+            \Illuminate\Support\Facades\Log::error(
+                'Cloudinary menolak upload bukti pembayaran.',
+                [
+                    'http_status' => $response->status(),
+                    'message' => $response->json('error.message')
+                        ?? substr($response->body(), 0, 1500),
+                ]
+            );
+
+            return null;
+        }
+
+        $secureUrl = $response->json('secure_url');
+
+        if (! is_string($secureUrl) || $secureUrl === '') {
+            \Illuminate\Support\Facades\Log::error(
+                'Cloudinary tidak mengembalikan secure_url.'
+            );
+
+            return null;
+        }
+
+        return $secureUrl;
+
+    } catch (\Throwable $e) {
+        \Illuminate\Support\Facades\Log::error(
+            'Exception saat upload bukti pembayaran ke Cloudinary.',
+            [
+                'message' => $e->getMessage(),
+            ]
+        );
+
+        return null;
+    }
+}
 
     public function index(Request $request)
     {
