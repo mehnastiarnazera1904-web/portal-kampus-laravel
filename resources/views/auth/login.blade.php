@@ -182,10 +182,10 @@
                   <path stroke-linecap="round" d="M7 10h4M7 14h2"/>
                 </svg>
               </span>
-              <input id="nim" type="text" name="nim" value="{{ old('nim') }}" required inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="Masukkan Nomor Induk Mahasiswa (angka saja)"
+              <input id="nim" type="text" name="nim" value="{{ old('nim') }}" required maxlength="12" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="Masukkan Nomor Induk Mahasiswa (maks. 12 angka)"
                 class="w-full bg-white border border-slate-200/90 rounded-2xl pl-10 pr-4 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 shadow-[inset_0_1px_2px_rgba(15,23,42,0.04),0_3px_8px_-3px_rgba(15,23,42,0.08)] transition-all duration-200 focus:bg-white focus:-translate-y-0.5 focus:outline-none focus:border-[#0e7c6d] focus:ring-4 focus:ring-[#0e7c6d]/12 focus:shadow-[0_10px_20px_-6px_rgba(14,124,109,0.24)]">
             </div>
-            <p class="text-[11px] text-slate-500 mt-1">Hanya boleh diisi angka (0–9), tanpa spasi, huruf, atau email.</p>
+            <p class="text-[11px] text-slate-500 mt-1">Hanya boleh diisi angka (0–9), maksimal 12 digit, tanpa spasi atau huruf.</p>
           </div>
 
           <div class="flex items-center justify-between pt-0.5 text-xs text-slate-600">
@@ -289,26 +289,42 @@
       }
     }
 
+    const MAX_NIM_DIGITS = 12;
     const nimInput = document.getElementById('nim');
     const formMhsEl = document.getElementById('form-mhs');
 
+    function sanitizeNim(val) {
+      return String(val || '').replace(/[^0-9]/g, '').slice(0, MAX_NIM_DIGITS);
+    }
+
     if (nimInput) {
+      nimInput.value = sanitizeNim(nimInput.value);
+
       nimInput.addEventListener('input', function () {
-        this.value = this.value.replace(/[^0-9]/g, '');
+        this.value = sanitizeNim(this.value);
       });
 
       nimInput.addEventListener('paste', function (e) {
         e.preventDefault();
         const pasted = (e.clipboardData || window.clipboardData).getData('text') || '';
         const digitsOnly = pasted.replace(/[^0-9]/g, '');
-        document.execCommand('insertText', false, digitsOnly);
+        if (!digitsOnly) return;
+
+        const start = this.selectionStart ?? this.value.length;
+        const end = this.selectionEnd ?? this.value.length;
+        const nextValue = sanitizeNim(
+          this.value.slice(0, start) + digitsOnly + this.value.slice(end)
+        );
+        this.value = nextValue;
+        const cursorPos = Math.min(start + digitsOnly.length, MAX_NIM_DIGITS);
+        this.setSelectionRange(cursorPos, cursorPos);
       });
     }
 
     if (formMhsEl && nimInput) {
       formMhsEl.addEventListener('submit', function (e) {
-        nimInput.value = nimInput.value.replace(/[^0-9]/g, '');
-        if (!/^[0-9]+$/.test(nimInput.value)) {
+        nimInput.value = sanitizeNim(nimInput.value);
+        if (!/^[0-9]{1,12}$/.test(nimInput.value)) {
           e.preventDefault();
           nimInput.focus();
         }
