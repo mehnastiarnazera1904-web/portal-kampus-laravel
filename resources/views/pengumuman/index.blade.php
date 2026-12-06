@@ -216,12 +216,25 @@
                                 $sisaKuota = $item->kuota ? max(0, $item->kuota - $item->pendaftarans_count) : null;
                                 $lewatBatas = $item->batas_daftar && now()->startOfDay()->gt($item->batas_daftar);
                                 $biayaAcara = (int) ($item->biaya ?? 0);
+
+                                $rawGambar = trim((string) ($item->gambar ?? ''));
+                                $gambarUrl = null;
+                                if ($rawGambar !== '') {
+                                    $bersih = ltrim($rawGambar, '/');
+                                    if (\Illuminate\Support\Str::startsWith($bersih, ['http://', 'https://'])) {
+                                        $gambarUrl = $bersih;
+                                    } elseif (\Illuminate\Support\Str::startsWith($bersih, ['images/', 'storage/'])) {
+                                        $gambarUrl = asset($bersih);
+                                    } else {
+                                        $gambarUrl = asset('storage/' . $bersih);
+                                    }
+                                }
                             @endphp
                             <article class="bg-white rounded-3xl border {{ $item->is_pinned ? 'border-amber-400 ring-2 ring-amber-200/60' : 'border-slate-200/90' }} overflow-hidden shadow-sm hover:shadow-[0_14px_28px_-10px_rgba(15,36,46,0.14)] hover:-translate-y-0.5 transition-all duration-200 flex flex-col min-w-0">
                                 <!-- Thumbnail -->
                                 <div class="relative h-36 sm:h-44 bg-gradient-to-br from-[#086b5e] via-[#142530] to-[#0f242e] overflow-hidden">
-                                    @if($item->gambar)
-                                        <img src="{{ asset('storage/' . $item->gambar) }}" alt="{{ $item->judul }}" class="w-full h-full object-cover">
+                                    @if($gambarUrl)
+                                        <img src="{{ $gambarUrl }}" alt="{{ $item->judul }}" class="w-full h-full object-cover" loading="lazy">
                                     @else
                                         <div aria-hidden="true" class="pointer-events-none absolute inset-0 pattern-starburst-subtle opacity-45"></div>
                                         <div class="relative z-10 w-full h-full flex items-center justify-center text-white/85 text-xs font-semibold px-4 sm:px-6 text-center">

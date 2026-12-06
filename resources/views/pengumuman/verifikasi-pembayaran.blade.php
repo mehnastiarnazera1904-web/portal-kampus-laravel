@@ -143,6 +143,20 @@
                             </thead>
                             <tbody class="divide-y divide-slate-100">
                                 @foreach($pendaftarans as $p)
+                                    @php
+                                        $rawBukti = trim((string) ($p->bukti_bayar ?? ''));
+                                        $buktiUrl = null;
+                                        if ($rawBukti !== '') {
+                                            $bersihBukti = ltrim($rawBukti, '/');
+                                            if (\Illuminate\Support\Str::startsWith($bersihBukti, ['http://', 'https://'])) {
+                                                $buktiUrl = $bersihBukti;
+                                            } elseif (\Illuminate\Support\Str::startsWith($bersihBukti, ['storage/', 'images/'])) {
+                                                $buktiUrl = asset($bersihBukti);
+                                            } else {
+                                                $buktiUrl = asset('storage/' . $bersihBukti);
+                                            }
+                                        }
+                                    @endphp
                                     <tr class="align-top">
                                         <td class="py-3.5 pr-4">
                                             <p class="font-bold text-sm text-[#16272b]">{{ $p->nama_peserta }}</p>
@@ -160,9 +174,9 @@
                                             </p>
                                         </td>
                                         <td class="py-3.5 px-4">
-                                            @if($p->bukti_bayar)
-                                                <a href="{{ asset('storage/' . $p->bukti_bayar) }}" target="_blank" rel="noopener noreferrer" class="inline-block group">
-                                                    <img src="{{ asset('storage/' . $p->bukti_bayar) }}" alt="Bukti bayar {{ $p->nama_peserta }}" class="w-16 h-16 object-cover rounded-xl border border-slate-200 group-hover:opacity-90 transition">
+                                            @if($buktiUrl)
+                                                <a href="{{ $buktiUrl }}" target="_blank" rel="noopener noreferrer" class="inline-block group">
+                                                    <img src="{{ $buktiUrl }}" alt="Bukti bayar {{ $p->nama_peserta }}" class="w-16 h-16 object-cover rounded-xl border border-slate-200 group-hover:opacity-90 transition" loading="lazy">
                                                     <span class="block text-[11px] font-semibold text-[#0e7c6d] mt-1 group-hover:underline">Lihat Penuh</span>
                                                 </a>
                                             @else

@@ -13,6 +13,19 @@
         $lewatBatas = $pengumuman->batas_daftar && now()->startOfDay()->gt($pengumuman->batas_daftar);
         $biayaAcara = (int) preg_replace('/[^\d]/', '', (string) ($pengumuman->biaya ?? 0));
         $infoBayar = $pengumuman->info_pembayaran ?: 'Bank BRI 0123-01-000777-50-3 a.n. Panitia Portal Kampus • QRIS Panitia Portal Kampus';
+
+        $rawGambar = trim((string) ($pengumuman->gambar ?? ''));
+        $gambarPengumumanUrl = null;
+        if ($rawGambar !== '') {
+            $bersihGambar = ltrim($rawGambar, '/');
+            if (\Illuminate\Support\Str::startsWith($bersihGambar, ['http://', 'https://'])) {
+                $gambarPengumumanUrl = $bersihGambar;
+            } elseif (\Illuminate\Support\Str::startsWith($bersihGambar, ['images/', 'storage/'])) {
+                $gambarPengumumanUrl = asset($bersihGambar);
+            } else {
+                $gambarPengumumanUrl = asset('storage/' . $bersihGambar);
+            }
+        }
     @endphp
 
     <!-- Navbar -->
@@ -50,9 +63,9 @@
 
         <!-- Kartu Detail Utama -->
         <article class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm">
-            @if($pengumuman->gambar)
+            @if($gambarPengumumanUrl)
                 <div class="w-full max-h-[420px] overflow-hidden bg-slate-900">
-                    <img src="{{ asset('storage/' . $pengumuman->gambar) }}" alt="{{ $pengumuman->judul }}" class="w-full h-full object-cover">
+                    <img src="{{ $gambarPengumumanUrl }}" alt="{{ $pengumuman->judul }}" class="w-full h-full object-cover" loading="lazy">
                 </div>
             @endif
 
@@ -76,7 +89,7 @@
                     </span>
                     @if($pengumuman->batas_daftar)
                         <span class="text-xs font-semibold {{ $lewatBatas ? 'text-rose-600' : 'text-amber-700' }}">
-                            - Batas Daftar: {{ $pengumuman->batas_daftar->format('d M Y') }}
+- Batas Daftar: {{ $pengumuman->batas_daftar->format('d M Y') }}
                         </span>
                     @endif
                 </div>
