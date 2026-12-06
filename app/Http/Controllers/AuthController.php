@@ -48,16 +48,27 @@ class AuthController extends Controller
         ])->onlyInput('email');
     }
 
-    // Masuk Mahasiswa menggunakan Nama Lengkap dan NIM
+    // Masuk Mahasiswa menggunakan Nama Lengkap dan NIM (maksimal 12 digit angka)
     public function masukMahasiswa(Request $request)
     {
-        $data = $request->validate([
-            'nama_mahasiswa' => 'required|string|max:100',
-            'nim'            => 'required|string|max:30',
+        $nimSanitized = preg_replace('/[^0-9]/', '', (string) $request->input('nim', ''));
+        $namaSanitized = trim((string) $request->input('nama_mahasiswa', ''));
+
+        $request->merge([
+            'nama_mahasiswa' => $namaSanitized,
+            'nim'            => $nimSanitized,
         ]);
 
-        $nimBersih = trim($data['nim']);
-        $namaBersih = trim($data['nama_mahasiswa']);
+        $data = $request->validate([
+            'nama_mahasiswa' => 'required|string|max:100',
+            'nim'            => 'required|digits_between:1,12',
+        ], [
+            'nim.required'       => 'NIM wajib diisi.',
+            'nim.digits_between' => 'NIM harus berupa angka dan maksimal 12 digit.',
+        ]);
+
+        $nimBersih = $data['nim'];
+        $namaBersih = $data['nama_mahasiswa'];
         $remember = $request->boolean('remember');
 
         $mahasiswa = User::updateOrCreate(
